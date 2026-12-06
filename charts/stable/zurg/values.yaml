@@ -67,7 +67,7 @@ persistence:
     enabled: false
     mountPath: /media
 
-# -- Full list of options https://github.com/debridmediamanager/zurg-testing/wiki/Config-v0.9
+# -- Full list of options https://github.com/debridmediamanager/zurg-public/wiki/Config-v0.9
 # @default -- see URL to default config
 config: |
   # Zurg configuration version

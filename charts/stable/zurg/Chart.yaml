@@ -3,14 +3,15 @@ apiVersion: v2
 appVersion: v0.9.3-final
 description: A self-hosted Real-Debrid webdav server
 name: zurg
-version: 1.2.1
+version: 1.2.2
 kubeVersion: ">=1.16.0-0"
 keywords:
   - zurg
 home: ttps://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/zurg
 icon: https://avatars.githubusercontent.com/u/130290673?s=48&amp;v=4
 sources:
-  - https://github.com/debridmediamanager/zurg-testing
+  - https://zurg.debridmediamanager.com/
+  - https://github.com/debridmediamanager/zurg-public
 maintainers:
   - name: k8s-home-lab
     email: admin@aste.tools
@@ -21,4 +22,4 @@ dependencies:
 annotations:
   artifacthub.io/changes: |-
     - kind: changed
-      description: Applied patch update of image common to 4.5.5
+      description: Point sources at the zurg website and the renamed zurg-public repo
