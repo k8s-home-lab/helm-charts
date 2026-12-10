@@ -27,5 +27,3 @@ annotations:
   artifacthub.io/changes: |
     - kind: changed
       description: Upgraded `postgres` chart dependency to version `0.22.1`.
-    - kind: changed
-      description: Added `configExistingSecrets` to inject configuration keys from existing secrets.
