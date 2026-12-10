@@ -1,6 +1,6 @@
 # bitmagnet
 
-![Version: 1.0.2](https://img.shields.io/badge/Version-1.0.2-informational?style=flat-square) ![AppVersion: v0.10](https://img.shields.io/badge/AppVersion-v0.10-informational?style=flat-square)
+![Version: 1.1.0](https://img.shields.io/badge/Version-1.1.0-informational?style=flat-square) ![AppVersion: v0.10](https://img.shields.io/badge/AppVersion-v0.10-informational?style=flat-square)
 
 bitmagnet is a BitTorrent indexer, DHT crawler, content classifier and torrent search engine
 
@@ -20,7 +20,7 @@ Kubernetes: `>=1.32.0`
 | Repository | Name | Version |
 |------------|------|---------|
 | https://k8s-home-lab.github.io/helm-charts/ | common | 4.5.5 |
-| oci://ghcr.io/cloudpirates-io/helm-charts | postgres | 0.16.0 |
+| oci://ghcr.io/cloudpirates-io/helm-charts | postgres | 0.22.1 |
 
 ## TL;DR
 
@@ -69,6 +69,8 @@ helm install bitmagnet k8s-home-lab/bitmagnet -f values.yaml
 
 ## Custom configuration
 
+Place any of the following in `code:`
+
 POSTGRES_HOST, POSTGRES_NAME POSTGRES_USER POSTGRES_PASSWORD (default: localhost, bitmagnet, postgres, empty): Set these values to configure connection to your Postgres database.
 POSTGRES_DSN: Alternatively a Postgres Data Source Name (DSN) can be specified. If specified, all other postgres.* options are ignored.
 TMDB_API_KEY: This is quite an important one, please see below for more details.
@@ -83,6 +85,8 @@ HTTP_SERVER_OPTIONS (default ["*"]): A list of enabled HTTP server components. B
 DHT_CRAWLER_SCALING_FACTOR (default: 10): There are various rate and concurrency limits associated with the DHT crawler. This parameter is a rough proxy for resource usage of the crawler; concurrency and buffer size of the various pipeline channels are multiplied by this value. Diminishing returns may result from exceeding the default value of 10. Since the software has not been tested on a wide variety of hardware and network conditions your mileage may vary here…
 PROCESSOR_CONCURRENCY (default: 1): Defines the maximum number of torrents to be processed/classified simultaneously. The default setting of 1 aims to support the widest range of systems. Increasing the setting (for example to 3) may improve throughput of the processor queue but is known to cause slowdowns on less powerful systems.
 
+Use `configExistingSecrets` to pass already created secret containing any of the above config
+
 ## Values
 
 **Important**: When deploying an application Helm chart you can add more values from our common library chart [here](https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/common)
@@ -95,6 +99,7 @@ PROCESSOR_CONCURRENCY (default: 1): Defines the maximum number of torrents to be
 | command[0] | string | `"worker"` |  |
 | command[1] | string | `"run"` |  |
 | config | string | See https://bitmagnet.io/setup/configuration.html | bitmagnet specific configuration keys. |
+| configExistingSecrets | list | `[]` |  |
 | env | object | See below | environment variables. See more environment variables in the [bitmagnet documentation](https://bitmagnet.org/docs). |
 | env.TZ | string | `"UTC"` | Set the container timezone |
 | image.pullPolicy | string | `"IfNotPresent"` | image pull policy |
@@ -107,5 +112,5 @@ PROCESSOR_CONCURRENCY (default: 1): Defines the maximum number of torrents to be
 
 ## Changelog
 
-### Version 1.0.2
+### Version 1.1.0
 
