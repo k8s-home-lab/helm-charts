@@ -6,8 +6,14 @@
 envFrom:
   - configMapRef:
       name: {{ include "common.names.fullname" . }}-config
+  {{- if .Values.postgresql.enabled }}
   - secretRef:
       name: {{ include "common.names.fullname" . }}-secret
+  {{- end }}
+  {{- range .Values.configExistingSecrets }}
+  - secretRef:
+      name: {{ . }}
+  {{- end }}
 {{- end -}}
 {{- $_ := mergeOverwrite .Values (include "bitmagnet.harcodedValues" . | fromYaml) -}}
 

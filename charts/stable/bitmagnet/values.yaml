@@ -31,7 +31,10 @@ env:
 # -- bitmagnet specific configuration keys.
 # @default -- See https://bitmagnet.io/setup/configuration.html
 config:
-  # TMDB_API_KEY:
+  # PROCESSOR_CONCURRENCY: 2
+
+configExistingSecrets: []
+  # - my-tmdb-api-key
 
 # -- Configures service settings for the chart.
 # @default -- See values.yaml
