@@ -355,6 +355,49 @@ ingress:
     #    hosts:
     #      - chart-example.local
 
+httproute:
+  main:
+    enabled: true
+    primary: true
+    parentRefs:
+      - name: shared-gateway
+        namespace: gateway-system
+        sectionName: https
+    hostnames:
+      - "app.{{ .Values.global.domain }}"
+    rules:
+      - name: default-route
+        matches:
+          - path: "/"
+            pathType: PathPrefix
+        # Uses primary service + primary port automatically when omitted,
+        # or override with `service: { name: ..., port: ... }` or `backends: [...]`
+  api:
+    enabled: true
+    parentRefs:
+      - name: shared-gateway
+        namespace: gateway-system
+        sectionName: https
+    hostnames:
+      - "api.{{ .Values.global.domain }}"
+    rules:
+      - matches:
+          - path: "/v1"
+            pathType: PathPrefix
+        filters:
+          - type: URLRewrite
+            urlRewrite:
+              path:
+                type: ReplacePrefixMatch
+                replacePrefixMatch: "/"
+        backends:
+          - name: api-svc
+            port: 8080
+            weight: 90
+          - name: api-canary-svc
+            port: 8080
+            weight: 10
+
 # -- Configure persistence for the chart here.
 # Additional items can be added by adding a dictionary key similar to the 'config' key.
 # [[ref]](https://github.com/k8s-home-lab/helm-charts/blob/master/charts/stable/common/README.md)
