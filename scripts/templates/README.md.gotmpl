@@ -109,7 +109,7 @@ helm install {{ template "chart.name" . }} {{ template "custom.helm.path" . }} -
 
 ### Version {{ template "chart.version" . }}
 
-{{- $rawChanges := index .Annotations "artifacthub.io/changes" }}
+{{- $rawChanges := index .Chart.Annotations "artifacthub.io/changes" }}
 {{- if $rawChanges }}
   {{- $parsed := fromYaml (printf "changes:\n%s" ($rawChanges | indent 2)) }}
   {{- range $changeType := $changeTypes }}
