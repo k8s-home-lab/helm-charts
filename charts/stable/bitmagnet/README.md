@@ -1,6 +1,6 @@
 # bitmagnet
 
-![Version: 1.1.0](https://img.shields.io/badge/Version-1.1.0-informational?style=flat-square) ![AppVersion: v0.10](https://img.shields.io/badge/AppVersion-v0.10-informational?style=flat-square)
+![Version: 1.2.0](https://img.shields.io/badge/Version-1.2.0-informational?style=flat-square) ![AppVersion: v0.10](https://img.shields.io/badge/AppVersion-v0.10-informational?style=flat-square)
 
 bitmagnet is a BitTorrent indexer, DHT crawler, content classifier and torrent search engine
 
@@ -20,7 +20,7 @@ Kubernetes: `>=1.32.0`
 | Repository | Name | Version |
 |------------|------|---------|
 | https://k8s-home-lab.github.io/helm-charts/ | common | 4.5.5 |
-| oci://ghcr.io/cloudpirates-io/helm-charts | postgres | 0.22.1 |
+| oci://ghcr.io/cloudpirates-io/helm-charts | postgres | 0.24.0 |
 
 ## TL;DR
 
@@ -93,11 +93,6 @@ Use `configExistingSecrets` to pass already created secret containing any of the
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| args[0] | string | `"--keys=http_server"` |  |
-| args[1] | string | `"--keys=queue_server"` |  |
-| args[2] | string | `"--keys=dht_crawler"` |  |
-| command[0] | string | `"worker"` |  |
-| command[1] | string | `"run"` |  |
 | config | string | See https://bitmagnet.io/setup/configuration.html | bitmagnet specific configuration keys. |
 | configExistingSecrets | list | `[]` |  |
 | env | object | See below | environment variables. See more environment variables in the [bitmagnet documentation](https://bitmagnet.org/docs). |
@@ -112,4 +107,4 @@ Use `configExistingSecrets` to pass already created secret containing any of the
 
 ## Changelog
 
-### Version 1.1.0
+### Version 1.2.0
