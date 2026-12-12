@@ -1,0 +1,16 @@
+persistence:
+  config:
+    enabled: true
+    mountPath: /root/.config/bitmagnet
+    type: emptyDir
+
+postgres:
+  enabled: true
+  replication:
+    enabled: false
+  auth:
+    database: bitmagnet
+    username: bitmagnet
+    password: changeme
+  persistence:
+    enabled: false

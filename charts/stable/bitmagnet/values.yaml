@@ -13,15 +13,6 @@ image:
   # -- image pull policy
   pullPolicy: IfNotPresent
 
-command:
-  - worker
-  - run
-args:
-  - --keys=http_server
-  - --keys=queue_server
-  # disable the next line to run without DHT crawler
-  - --keys=dht_crawler
-
 # -- environment variables. See more environment variables in the [bitmagnet documentation](https://bitmagnet.org/docs).
 # @default -- See below
 env:
@@ -72,10 +63,10 @@ persistence:
     enabled: false
     mountPath: /root/.config/bitmagnet
 
-# -- Enable and configure postgresql database subchart under this key.
-#    For more options see [postgresql chart documentation](https://github.com/CloudPirates-io/helm-charts/tree/main/charts/postgres)
+# -- Enable and configure postgres database subchart under this key.
+#    For more options see [postgres chart documentation](https://github.com/CloudPirates-io/helm-charts/tree/main/charts/postgres)
 # @default -- See values.yaml
-postgresql:
+postgres:
   enabled: false
   replication:
     enabled: false
