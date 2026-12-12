@@ -107,10 +107,9 @@ Use `configExistingSecrets` to pass already created secret containing any of the
 | image.tag | string | `nil` | image tag |
 | ingress.main | object | See values.yaml | Enable and configure ingress settings for the chart under this key. |
 | persistence | object | See values.yaml | Configure persistence settings for the chart under this key. |
-| postgresql | object | See values.yaml | Enable and configure postgresql database subchart under this key.    For more options see [postgresql chart documentation](https://github.com/CloudPirates-io/helm-charts/tree/main/charts/postgres) |
+| postgres | object | See values.yaml | Enable and configure postgres database subchart under this key.    For more options see [postgres chart documentation](https://github.com/CloudPirates-io/helm-charts/tree/main/charts/postgres) |
 | service | object | See values.yaml | Configures service settings for the chart. |
 
 ## Changelog
 
 ### Version 1.1.0
-

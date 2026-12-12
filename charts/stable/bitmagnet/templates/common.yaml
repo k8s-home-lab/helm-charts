@@ -3,10 +3,16 @@
 
 {{/* Append the hardcoded settings */}}
 {{- define "bitmagnet.harcodedValues" -}}
+command:
+  - /usr/local/bin/bitmagnet
+  - worker
+  - run
+args:
+  - '--all'
 envFrom:
   - configMapRef:
       name: {{ include "common.names.fullname" . }}-config
-  {{- if .Values.postgresql.enabled }}
+  {{- if .Values.postgres.enabled }}
   - secretRef:
       name: {{ include "common.names.fullname" . }}-secret
   {{- end }}
