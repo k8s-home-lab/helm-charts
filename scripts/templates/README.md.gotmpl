@@ -104,34 +104,35 @@ helm install {{ template "chart.name" . }} {{ template "custom.helm.path" . }} -
 {{- end -}}
 
 {{- define "custom.changelog" -}}
-{{ $changeTypes := list "added" "changed" "fixed" }}
+{{- $changeTypes := list "added" "changed" "deprecated" "removed" "fixed" "security" -}}
 ## Changelog
 
 ### Version {{ template "chart.version" . }}
 
-{{ range $changeType := $changeTypes }}
-  {{- with (index $.Annotations "artifacthub.io/changes") }}
-    {{- print "#### " ($changeType | title)  | nindent 0  }}
-    {{- print "" | nindent 0  }}
+{{- $rawChanges := index .Annotations "artifacthub.io/changes" }}
+{{- if $rawChanges }}
+  {{- $parsed := fromYaml (printf "changes:\n%s" ($rawChanges | indent 2)) }}
+  {{- range $changeType := $changeTypes }}
+    {{- printf "#### %s\n" ($changeType | title) | nindent 0 }}
     {{- $changesFound := false }}
-    {{- $changes := ((print "changes:\n" .) | fromYaml).changes }}
-    {{- range $changes }}
+    {{- range $parsed.changes }}
       {{- if eq .kind $changeType }}
-        {{- print "* " .description  | nindent 0 }}
+        {{- printf "* %s" .description | nindent 0 }}
         {{- $changesFound = true }}
       {{- end }}
     {{- end }}
     {{- if not $changesFound }}
       {{- print "N/A" | nindent 0 }}
     {{- end }}
-    {{- print "" | nindent 0  }}
+    {{- print "" | nindent 0 }}
   {{- end }}
+{{- else }}
+No changes recorded for this version.
 {{- end }}
 
 ### Older versions
 
-A historical overview of changes can be found on [ArtifactHUB](https://artifacthub.io/packages/helm/k8s-home-lab-helm-charts/{{- template "chart.name" . }}?modal=changelog)
-
+A historical overview of changes can be found on [ArtifactHUB](https://artifacthub.io{{- template "chart.name" . }}?modal=changelog)
 {{- end -}}
 
 {{ template "chart.header" . }}
