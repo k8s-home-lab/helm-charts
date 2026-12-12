@@ -6,7 +6,7 @@ metadata:
     {{- include "common.labels" . | nindent 4 }}
 data:
   {{ if .Values.postgres.enabled }}
-  POSTGRES_HOST: bitmagnet-postgres-0
+  POSTGRES_HOST: bitmagnet-postgres
   {{ end }}
   {{- range $key, $val := .Values.config }}
   {{ $key }}: {{ $val | toJson }}

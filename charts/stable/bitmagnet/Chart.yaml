@@ -3,7 +3,7 @@ apiVersion: v2
 appVersion: v0.10
 description: bitmagnet is a BitTorrent indexer, DHT crawler, content classifier and torrent search engine
 name: bitmagnet
-version: 1.2.0
+version: 1.2.1
 kubeVersion: ">=1.32.0"
 keywords:
   - bitmagnet
@@ -26,8 +26,4 @@ dependencies:
 annotations:
   artifacthub.io/changes: |
     - kind: changed
-      description: Removed default command/args from values.yaml
-    - kind: changed
-      description: Upgraded `postgres` chart dependency to version `0.24.0`.
-    - kind: fixed
-      description: Fixed default command/args
+      description: Updated default postgres hostname
