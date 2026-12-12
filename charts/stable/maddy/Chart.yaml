@@ -3,7 +3,7 @@ apiVersion: v2
 appVersion: 0.9.8
 description: Maddy Mail Server
 name: maddy
-version: 4.4.0
+version: 4.5.0
 kubeVersion: ">=1.32.0"
 keywords:
   - maddy
@@ -21,10 +21,10 @@ dependencies:
     repository: https://k8s-home-lab.github.io/helm-charts/
     version: 4.5.5
   - name: postgres
-    version: 0.22.1
+    version: 0.24.0
     repository: oci://ghcr.io/cloudpirates-io/helm-charts
     condition: postgresql.enabled
 annotations:
   artifacthub.io/changes: |
     - kind: changed
-      description: Upgraded `postgres` chart dependency to version `0.22.1`.
+      description: Upgraded `postgres` chart dependency to version `0.24.0`.
