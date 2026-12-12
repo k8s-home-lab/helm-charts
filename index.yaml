@@ -6199,6 +6199,36 @@ entries:
   - annotations:
       artifacthub.io/changes: |-
         - kind: changed
+          description: Applied minor update of image ghcr.io/home-operations/radarr to 7.1.0
+    apiVersion: v2
+    appVersion: 7.1.0
+    created: "2026-12-12T23:50:36.902728667Z"
+    dependencies:
+    - name: common
+      repository: https://k8s-home-lab.github.io/helm-charts/
+      version: 4.5.5
+    description: A fork of Sonarr to work with movies à la Couchpotato
+    digest: 871628bd223d1a1307ca7323183d3ad879c2b0ebd3a795bfc74f3759c7fbee23
+    home: https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/radarr
+    icon: https://github.com/Radarr/Radarr/blob/aphrodite/Logo/512.png?raw=true
+    keywords:
+    - radarr
+    - torrent
+    - usenet
+    kubeVersion: '>=1.32.0'
+    maintainers:
+    - email: admin@aste.tools
+      name: k8s-home-lab
+    name: radarr
+    sources:
+    - https://github.com/Radarr/Radarr
+    - https://github.com/home-operations/containers
+    urls:
+    - https://github.com/k8s-home-lab/helm-charts/releases/download/radarr-18.1.0/radarr-18.1.0.tgz
+    version: 18.1.0
+  - annotations:
+      artifacthub.io/changes: |-
+        - kind: changed
           description: Applied major update of image ghcr.io/home-operations/radarr to 7.0.3
     apiVersion: v2
     appVersion: 7.0.3
@@ -8964,4 +8994,4 @@ entries:
     urls:
     - https://github.com/k8s-home-lab/helm-charts/releases/download/zurg-1.1.0/zurg-1.1.0.tgz
     version: 1.1.0
-generated: "2026-12-12T23:34:13.869456512Z"
+generated: "2026-12-12T23:50:36.903077621Z"
