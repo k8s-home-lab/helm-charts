@@ -1,6 +1,6 @@
 # bitmagnet
 
-![Version: 1.2.1](https://img.shields.io/badge/Version-1.2.1-informational?style=flat-square) ![AppVersion: v0.10](https://img.shields.io/badge/AppVersion-v0.10-informational?style=flat-square)
+![Version: 1.2.2](https://img.shields.io/badge/Version-1.2.2-informational?style=flat-square) ![AppVersion: v0.10](https://img.shields.io/badge/AppVersion-v0.10-informational?style=flat-square)
 
 bitmagnet is a BitTorrent indexer, DHT crawler, content classifier and torrent search engine
 
@@ -107,4 +107,4 @@ Use `configExistingSecrets` to pass already created secret containing any of the
 
 ## Changelog
 
-### Version 1.2.1
+### Version 1.2.2
