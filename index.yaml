@@ -3895,6 +3895,36 @@ entries:
   - annotations:
       artifacthub.io/changes: |-
         - kind: changed
+          description: Applied major update of image ghcr.io/home-operations/lidarr to 4.0.0
+    apiVersion: v2
+    appVersion: 4.0.0
+    created: "2026-12-14T14:24:05.806040649Z"
+    dependencies:
+    - name: common
+      repository: https://k8s-home-lab.github.io/helm-charts/
+      version: 4.5.5
+    description: Looks and smells like Sonarr but made for music
+    digest: 43b0eeb2098f8edc4b776940583a5bf5684f6afc15892e0f394c87be08eac6bd
+    home: https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/lidarr
+    icon: https://github.com/lidarr/Lidarr/blob/develop/Logo/512.png?raw=true
+    keywords:
+    - lidarr
+    - torrent
+    - usenet
+    kubeVersion: '>=1.32.0'
+    maintainers:
+    - email: admin@aste.tools
+      name: k8s-home-lab
+    name: lidarr
+    sources:
+    - https://github.com/Lidarr/Lidarr
+    - https://github.com/home-operations/containers
+    urls:
+    - https://github.com/k8s-home-lab/helm-charts/releases/download/lidarr-15.5.0/lidarr-15.5.0.tgz
+    version: 15.5.0
+  - annotations:
+      artifacthub.io/changes: |-
+        - kind: changed
           description: Applied minor update of image ghcr.io/home-operations/lidarr to 3.2.1
     apiVersion: v2
     appVersion: 3.2.1
@@ -9027,4 +9057,4 @@ entries:
     urls:
     - https://github.com/k8s-home-lab/helm-charts/releases/download/zurg-1.1.0/zurg-1.1.0.tgz
     version: 1.1.0
-generated: "2026-12-14T14:11:44.605000754Z"
+generated: "2026-12-14T14:24:05.806369243Z"
