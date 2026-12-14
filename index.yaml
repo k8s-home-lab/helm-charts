@@ -561,6 +561,39 @@ entries:
   - annotations:
       artifacthub.io/changes: |
         - kind: changed
+          description: Updated default postgres username
+    apiVersion: v2
+    appVersion: v0.10
+    created: "2026-12-14T14:11:44.604669392Z"
+    dependencies:
+    - name: common
+      repository: https://k8s-home-lab.github.io/helm-charts/
+      version: 4.5.5
+    - condition: postgres.enabled
+      name: postgres
+      repository: oci://ghcr.io/cloudpirates-io/helm-charts
+      version: 0.24.0
+    description: bitmagnet is a BitTorrent indexer, DHT crawler, content classifier
+      and torrent search engine
+    digest: 851f51845722a3d715dfb63639b07ab5bd984b75dfaf1891130f8a29626ac463
+    home: https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/bitmagnet
+    icon: https://raw.githubusercontent.com/bitmagnet-io/bitmagnet/main/bitmagnet.io/assets/images/favicon.png
+    keywords:
+    - bitmagnet
+    kubeVersion: '>=1.32.0'
+    maintainers:
+    - email: admin@aste.tools
+      name: k8s-home-lab
+    name: bitmagnet
+    sources:
+    - https://github.com/bitmagnet-io/bitmagnet
+    - https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/bitmagnet
+    urls:
+    - https://github.com/k8s-home-lab/helm-charts/releases/download/bitmagnet-1.2.2/bitmagnet-1.2.2.tgz
+    version: 1.2.2
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
           description: Updated default postgres hostname
     apiVersion: v2
     appVersion: v0.10
@@ -8994,4 +9027,4 @@ entries:
     urls:
     - https://github.com/k8s-home-lab/helm-charts/releases/download/zurg-1.1.0/zurg-1.1.0.tgz
     version: 1.1.0
-generated: "2026-12-12T23:50:36.903077621Z"
+generated: "2026-12-14T14:11:44.605000754Z"
