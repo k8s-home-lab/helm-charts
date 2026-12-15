@@ -1,0 +1,25 @@
+apiVersion: v2
+# renovate: image=ghcr.io/iranman/beets-web-manager
+appVersion: 0.16.2
+description: Beets Web Manager is a self-hosted web application for managing a Beets music library
+name: beets-web-manager
+version: 0.0.1
+kubeVersion: ">=1.32.0"
+keywords:
+  - beets-web-manager
+  - music
+home: https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/beets-web-manager
+icon: https://beets.readthedocs.io/en/stable/_static/beets_logo_nobg.png
+sources:
+  - https://github.com/Iranman/beets-web-manager
+maintainers:
+  - name: k8s-home-lab
+    email: admin@aste.tools
+dependencies:
+  - name: common
+    repository: https://k8s-home-lab.github.io/helm-charts/
+    version: 4.5.5
+annotations:
+  artifacthub.io/changes: |-
+    - kind: added
+      description: Added Beets Web Manager chart
