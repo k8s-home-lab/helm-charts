@@ -130,6 +130,35 @@ jobs:
         id: minikube
         uses: medyagh/setup-minikube@latest
 
+      - name: Enable Gateway API CRDs & Cilium Gateway Controller
+        run: |
+          if [ "${{ matrix.chart }}" != "charts/stable/common" ]; then
+            kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.4.1/standard-install.yaml
+            helm upgrade cilium cilium/cilium \
+              --namespace kube-system \
+              --reuse-values \
+              --set kubeProxyReplacement=true \
+              --set gatewayAPI.enabled=true
+            kubectl -n kube-system rollout restart deployment/cilium-operator ds/cilium
+            kubectl wait --for=condition=Established crd/httproutes.gateway.networking.k8s.io
+            kubectl apply -f - <<EOF
+            apiVersion: gateway.networking.k8s.io/v1
+            kind: Gateway
+            metadata:
+              name: test-gateway
+              namespace: default
+            spec:
+              gatewayClassName: cilium
+              listeners:
+                - name: http
+                  protocol: HTTP
+                  port: 80
+                  allowedRoutes:
+                    namespaces:
+                      from: All
+            EOF
+          fi
+
       - name: Run chart-testing (install)
         run: |
           if [ "${{ matrix.chart }}" != "charts/stable/common" ]; then
