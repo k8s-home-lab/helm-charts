@@ -9008,6 +9008,34 @@ entries:
   - annotations:
       artifacthub.io/changes: |-
         - kind: changed
+          description: Point sources at the zurg website and the renamed zurg-public repo
+    apiVersion: v2
+    appVersion: v0.9.3-final
+    created: "2026-12-15T12:06:32.855859089Z"
+    dependencies:
+    - name: common
+      repository: https://k8s-home-lab.github.io/helm-charts/
+      version: 4.5.5
+    description: A self-hosted Real-Debrid webdav server
+    digest: dcff3194243be4f66b18eca0a2a6014c12ed95a10543619b8f6cdfa3582c8dfc
+    home: ttps://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/zurg
+    icon: https://avatars.githubusercontent.com/u/130290673?s=48&amp;v=4
+    keywords:
+    - zurg
+    kubeVersion: '>=1.16.0-0'
+    maintainers:
+    - email: admin@aste.tools
+      name: k8s-home-lab
+    name: zurg
+    sources:
+    - https://zurg.debridmediamanager.com/
+    - https://github.com/debridmediamanager/zurg-public
+    urls:
+    - https://github.com/k8s-home-lab/helm-charts/releases/download/zurg-1.2.2/zurg-1.2.2.tgz
+    version: 1.2.2
+  - annotations:
+      artifacthub.io/changes: |-
+        - kind: changed
           description: Applied patch update of image common to 4.5.5
     apiVersion: v2
     appVersion: v0.9.3-final
@@ -9115,4 +9143,4 @@ entries:
     urls:
     - https://github.com/k8s-home-lab/helm-charts/releases/download/zurg-1.1.0/zurg-1.1.0.tgz
     version: 1.1.0
-generated: "2026-12-15T12:05:22.974488625Z"
+generated: "2026-12-15T12:06:32.856130196Z"
