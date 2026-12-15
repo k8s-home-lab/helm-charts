@@ -19,6 +19,12 @@ env:
   # -- Set the container timezone
   TZ: UTC
 
+podSecurityContext:
+  runAsUser: 65534
+  runAsGroup: 65534
+  fsGroup: 65534
+  fsGroupChangePolicy: "OnRootMismatch"
+
 # -- Configures service settings for the chart.
 # @default -- See values.yaml
 service:
