@@ -1,0 +1,104 @@
+{{- if and .Values.metrics.enabled .Values.metrics.prometheusRule.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: {{ include "common.names.fullname" . }}
+  labels:
+    {{- include "common.labels" . | nindent 4 }}
+    {{- with .Values.metrics.prometheusRule.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  groups:
+    - name: {{ include "common.names.fullname" . }}
+      rules:
+        - alert: BinderyDown
+          expr: up{ {{ include "common.names.fullname" . }} } == 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: Bindery is not answering scrapes
+            description: Prometheus cannot scrape Bindery.
+        - alert: BinderyMetricsAbsent
+          expr: absent(up{ {{ include "common.names.fullname" . }} })
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: Bindery has no scrape target
+            description: No Bindery target is known to Prometheus. Check the pod and the ServiceMonitor.
+        - alert: BinderyHighHTTP5xxRatio
+          expr: |
+            sum(rate(bindery_http_requests_total{ {{ include "common.names.fullname" . }} ,status=~"5.."}[5m]))
+              / sum(rate(bindery_http_requests_total{ {{ include "common.names.fullname" . }} }[5m]))
+              > 0.05
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: Bindery is answering with server errors
+            description: '{{ "{{" }} $value | humanizePercentage {{ "}}" }} of Bindery HTTP responses are 5xx.'
+        - alert: BinderySchedulerJobStale
+          expr: |
+            time() - bindery_scheduler_last_success_timestamp_seconds{ {{ include "common.names.fullname" . }} ,exported_job="{{ .job }}"} > {{ mulf .hours 3600 }}
+          for: 15m
+          labels:
+            severity: warning
+            bindery_job:
+            - job: check-downloads
+              hours: 1
+            - job: search-wanted
+              hours: 170
+          annotations:
+            summary: Bindery job {{ .job }} has not succeeded for {{ .hours }}h
+            description: The {{ .job }} background job last finished cleanly {{ "{{" }} $value | humanizeDuration {{ "}}" }} ago.
+        - alert: BinderySchedulerJobNeverSucceeded
+          expr: |
+            absent(bindery_scheduler_last_success_timestamp_seconds{ {{ include "common.names.fullname" . }} ,exported_job="{{ .job }}"})
+              and on() (up{ {{ include "common.names.fullname" . }} } == 1)
+          for: 300m
+          labels:
+            severity: warning
+            bindery_job: {{ .job | quote }}
+          annotations:
+            summary: Bindery job {{ .job }} has not succeeded since startup
+            description: Bindery has been up for over {{ .hours }}h without the {{ .job }} background job finishing cleanly once.
+        - alert: BinderySchedulerJobPanicking
+          expr: |
+            sum by (exported_job) (increase(bindery_scheduler_runs_total{ {{ include "common.names.fullname" . }} ,result="panic"}[1h])) > 0
+          for: 0m
+          labels:
+            severity: warning
+          annotations:
+            summary: A Bindery background job panicked
+            description: Background job {{ "{{" }} $labels.exported_job {{ "}}" }} panicked in the last hour. The log has the stack.
+        - alert: BinderyImportFailureRatio
+          expr: |
+            (
+              sum(increase(bindery_imports_total{ {{ include "common.names.fullname" . }} ,result!="imported"}[1h]))
+                / sum(increase(bindery_imports_total{ {{ include "common.names.fullname" . }} }[1h]))
+                > 0.5
+            )
+            and sum(increase(bindery_imports_total{ {{ include "common.names.fullname" . }} }[1h])) >= 3
+          for: 30m
+          labels:
+            severity: warning
+          annotations:
+            summary: Most Bindery imports are failing
+            description: '{{ "{{" }} $value | humanizePercentage {{ "}}" }} of import attempts in the last hour failed or were blocked. The Queue page shows why.'
+        - alert: BinderyDownloadClientErrors
+          expr: |
+            sum by (client_type) (rate(bindery_download_client_requests_total{ {{ include "common.names.fullname" . }} ,result="error"}[10m]))
+              / sum by (client_type) (rate(bindery_download_client_requests_total{ {{ include "common.names.fullname" . }} }[10m]))
+              > 0.5
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: Bindery cannot reach a download client
+            description: '{{ "{{" }} $value | humanizePercentage {{ "}}" }} of requests to {{ "{{" }} $labels.client_type {{ "}}" }} failed over 10 minutes.'
+        {{- with .Values.metrics.prometheusRule.rules }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+{{- end }}
