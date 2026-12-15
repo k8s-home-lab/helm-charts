@@ -65,9 +65,9 @@ jobs:
         with:
           file_pattern: charts/**/*
           commit_message: "chore: Auto-update chart README [skip ci]"
-          commit_user_name: helm[bot]
-          commit_user_email: helm[bot]@users.noreply.github.com
-          commit_author: helm[bot] <helm[bot]@users.noreply.github.com>
+          commit_user_name: k8s-lab-actions-runner[bot]
+          commit_user_email: 103218257+k8s-lab-actions-runner[bot]@users.noreply.github.com
+          commit_author: k8s-lab-actions-runner[bot] <103218257+k8s-lab-actions-runner[bot]@users.noreply.github.com>
 
       - name: Save commit hash
         id: save-commit-hash
@@ -88,8 +88,8 @@ jobs:
 
       - name: Configure Git
         run: |
-          git config user.name "helm[bot]"
-          git config user.email "helm[bot]@users.noreply.github.com"
+          git config user.name "k8s-lab-actions-runner[bot]"
+          git config user.email "103218257+k8s-lab-actions-runner[bot]@users.noreply.github.com"
 
       - name: Run chart-releaser
         uses: helm/chart-releaser-action@v1
@@ -134,7 +134,7 @@ jobs:
         with:
           push_options: --force
           commit_message: Auto-generate chart summary [no ci]
-          commit_user_name: helm[bot]
-          commit_user_email: helm[bot]@users.noreply.github.com
-          commit_author: helm[bot] <helm[bot]@users.noreply.github.com>
+          commit_user_name: k8s-lab-actions-runner[bot]
+          commit_user_email: 103218257+k8s-lab-actions-runner[bot]@users.noreply.github.com
+          commit_author: k8s-lab-actions-runner[bot] <103218257+k8s-lab-actions-runner[bot]@users.noreply.github.com>
           file_pattern: charts/README.md

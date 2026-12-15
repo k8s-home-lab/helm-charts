@@ -21,13 +21,16 @@
     ]
   },
   "ignorePaths": [
-    "unmaintained/"
+    "unmaintained/**"
   ],
   "hostRules": [
     {
       "matchHost": "api.github.com",
       "concurrentRequestLimit": 1
     }
+  ],
+  "gitIgnoredAuthors": [
+    "103218257+k8s-lab-actions-runner[bot]@users.noreply.github.com"
   ],
   "customManagers": [
     {
