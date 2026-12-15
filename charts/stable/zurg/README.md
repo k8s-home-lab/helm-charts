@@ -1,6 +1,6 @@
 # zurg
 
-![Version: 1.2.1](https://img.shields.io/badge/Version-1.2.1-informational?style=flat-square) ![AppVersion: v0.9.3-final](https://img.shields.io/badge/AppVersion-v0.9.3--final-informational?style=flat-square)
+![Version: 1.2.2](https://img.shields.io/badge/Version-1.2.2-informational?style=flat-square) ![AppVersion: v0.9.3-final](https://img.shields.io/badge/AppVersion-v0.9.3--final-informational?style=flat-square)
 
 A self-hosted Real-Debrid webdav server
 
@@ -8,7 +8,8 @@ A self-hosted Real-Debrid webdav server
 
 ## Source Code
 
-* <https://github.com/debridmediamanager/zurg-testing>
+* <https://zurg.debridmediamanager.com/>
+* <https://github.com/debridmediamanager/zurg-public>
 
 ## Requirements
 
@@ -75,7 +76,7 @@ N/A
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| config | string | see URL to default config | Full list of options https://github.com/debridmediamanager/zurg-testing/wiki/Config-v0.9 |
+| config | string | see URL to default config | Full list of options https://github.com/debridmediamanager/zurg-public/wiki/Config-v0.9 |
 | env | object | See below | environment variables. See more environment variables in the [zurg documentation](https://zurg.org/docs). |
 | env.TZ | string | `"UTC"` | Set the container timezone |
 | image.pullPolicy | string | `"IfNotPresent"` | image pull policy |
@@ -88,5 +89,4 @@ N/A
 
 ## Changelog
 
-### Version 1.2.1
-
+### Version 1.2.2
