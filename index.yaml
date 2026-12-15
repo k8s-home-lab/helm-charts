@@ -1825,6 +1825,35 @@ entries:
   - annotations:
       artifacthub.io/changes: |-
         - kind: changed
+          description: Applied minor update of image ghcr.io/linuxserver/freshrss to 1.31.0
+    apiVersion: v2
+    appVersion: 1.31.0
+    created: "2026-12-15T12:05:22.974032097Z"
+    dependencies:
+    - name: common
+      repository: https://k8s-home-lab.github.io/helm-charts/
+      version: 4.5.5
+    description: FreshRSS is a self-hosted RSS feed aggregator
+    digest: 244dcdb26b796f744aa5060a3cdd9180da8c0c77a640eb1be898cce0691c199d
+    home: https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/freshrss
+    icon: https://avatars.githubusercontent.com/u/9414285?s=200&v=4
+    keywords:
+    - freshrss
+    - rss
+    kubeVersion: '>=1.32.0'
+    maintainers:
+    - email: admin@aste.tools
+      name: k8s-home-lab
+    name: freshrss
+    sources:
+    - https://github.com/FreshRSS/FreshRSS
+    - https://hub.docker.com/r/linuxserver/freshrss
+    urls:
+    - https://github.com/k8s-home-lab/helm-charts/releases/download/freshrss-7.4.1/freshrss-7.4.1.tgz
+    version: 7.4.1
+  - annotations:
+      artifacthub.io/changes: |-
+        - kind: changed
           description: Applied minor update of image ghcr.io/linuxserver/freshrss to 1.30.4
     apiVersion: v2
     appVersion: 1.30.4
@@ -9086,4 +9115,4 @@ entries:
     urls:
     - https://github.com/k8s-home-lab/helm-charts/releases/download/zurg-1.1.0/zurg-1.1.0.tgz
     version: 1.1.0
-generated: "2026-12-15T12:03:16.922925078Z"
+generated: "2026-12-15T12:05:22.974488625Z"
