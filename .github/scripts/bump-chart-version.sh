@@ -1,35 +1,55 @@
 #!/usr/bin/env bash
-set -eu
+set -euo pipefail
 
-parent_dir="$1"
+package_dir="${1%/}"
 update_type="$2"
-docker_image="$3"
-docker_version="$4"
+image="$3"
+version="$4"
 
-# Absolute path of repository
-repository=$(git rev-parse --show-toplevel)
+repo=$(git rev-parse --show-toplevel)
+rel_chart="${package_dir}/Chart.yaml"
+chart="${repo}/${rel_chart}"
 
-version=$(grep "^version:" ${repository}/charts/**/${parent_dir}/Chart.yaml | awk '{print $2}')
-if [[ ! $version ]]; then
-  echo "No valid version was found"
-  exit 1
-fi
+orig_version=$(git show "origin/master:${rel_chart}" 2>/dev/null | awk '/^version:/ {print $2; exit}')
+version=$(awk '/^version:/ {print $2; exit}' "$chart")
+[[ -n "$version" ]] || { echo "No valid version found" >&2; exit 1; }
 
-major=$(echo "$version" | cut -d. -f1)
-minor=$(echo "$version" | cut -d. -f2)
-patch=$(echo "$version" | cut -d. -f3)
+IFS='.' read -r orig_major orig_minor orig_patch <<< "${orig_version:-0.0.0}"
 
-if [[ "$update_type" =~ (major|replacement) ]]; then
-  minor=$(( minor + 1 ))
-  patch=0
+if [[ "$update_type" =~ ^(major|replacement)$ ]]; then
+  next_minor=$(( orig_minor + 1 ))
+  next_patch=0
 else
-  patch=$(( patch + 1 ))
+  next_minor="$orig_minor"
+  next_patch=$(( orig_patch + 1 ))
+fi
+next_version="${orig_major}.${next_minor}.${next_patch}"
+
+# Only bump if next_version is higher than both current and original versions
+is_higher() {
+  local a="$1" b="$2"
+  [[ "$(printf '%s\n%s\n' "$a" "$b" | sort -V | tail -n1)" == "$a" && "$a" != "$b" ]]
+}
+
+if is_higher "$next_version" "$version" || is_higher "$next_version" "$orig_version"; then
+  sed -i "s/^version:.*/version: ${next_version}/" "$chart"
 fi
 
-echo "Bumping version for $parent_dir from $version to $major.$minor.$patch"
-sed -i "s/^version:.*/version: ${major}.${minor}.${patch}/g" ${repository}/charts/**/${parent_dir}/Chart.yaml
+# desc="Applied ${update_type} update of image ${docker_image} to ${docker_version}"
+desc="Upgraded \`${image}\` chart dependency to version \`${version}\`."
 
-echo "Updating artifacthub.io/changes"
-sed -i "s/^    - kind:.*/    - kind: changed/g" ${repository}/charts/**/${parent_dir}/Chart.yaml
-sed -i "s%^      description:.*%      description: Applied ${update_type} update of image ${docker_image} to ${docker_version}%g" ${repository}/charts/**/${parent_dir}/Chart.yaml
-sed -i "\%Applied ${update_type} update of image ${docker_image} to ${docker_version}%q" ${repository}/charts/**/${parent_dir}/Chart.yaml
+if git diff --quiet "origin/master" -- "$chart" 2>/dev/null; then
+  # First change from origin/master: replace existing artifacthub.io/changes entries
+  sed -i '/artifacthub\.io\/changes:/,$d' "$chart"
+  cat >> "$chart" <<EOF
+    artifacthub.io/changes: |
+      - kind: changed
+        description: ${desc}
+EOF
+else
+  # Already changed: append another entry
+  cat >> "$chart" <<EOF
+      - kind: changed
+        description: ${desc}
+EOF
+fi
