@@ -3,7 +3,7 @@ apiVersion: v2
 appVersion: v0.36.0
 description: DNS proxy as ad-blocker for local network
 name: blocky
-version: 11.4.0
+version: 11.4.1
 kubeVersion: ">=1.19.0-0"
 keywords:
   - blocky
@@ -26,7 +26,9 @@ dependencies:
     condition: redis.enabled
 annotations:
   artifacthub.io/changes: |
+    - kind: fixed
+      description: Removed the default deny lists that no longer exist (malwaredomains, Zeus Tracker).
+    - kind: added
+      description: Added a `phishing` deny list group (NetAPI compromised domains) to the default client group.
     - kind: changed
-      description: Upgraded `blocky` to version `v0.36.0`.
-    - kind: changed
-      description: Upgraded `redis` chart dependency to version `0.40.0`.
+      description: Renamed the deprecated `blackLists` / `whiteLists` config keys to `denylists` / `allowlists`.
