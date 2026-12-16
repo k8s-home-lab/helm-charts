@@ -1,6 +1,6 @@
 # blocky
 
-![Version: 11.4.0](https://img.shields.io/badge/Version-11.4.0-informational?style=flat-square) ![AppVersion: v0.36.0](https://img.shields.io/badge/AppVersion-v0.36.0-informational?style=flat-square)
+![Version: 11.4.1](https://img.shields.io/badge/Version-11.4.1-informational?style=flat-square) ![AppVersion: v0.36.0](https://img.shields.io/badge/AppVersion-v0.36.0-informational?style=flat-square)
 
 DNS proxy as ad-blocker for local network
 
@@ -105,5 +105,4 @@ helm install blocky k8s-home-lab/blocky -f values.yaml
 
 ## Changelog
 
-### Version 11.4.0
-
+### Version 11.4.1
