@@ -796,6 +796,43 @@ entries:
   blocky:
   - annotations:
       artifacthub.io/changes: |
+        - kind: fixed
+          description: Removed the default deny lists that no longer exist (malwaredomains, Zeus Tracker).
+        - kind: added
+          description: Added a `phishing` deny list group (NetAPI compromised domains) to the default client group.
+        - kind: changed
+          description: Renamed the deprecated `blackLists` / `whiteLists` config keys to `denylists` / `allowlists`.
+    apiVersion: v2
+    appVersion: v0.36.0
+    created: "2026-12-16T22:07:38.577486752Z"
+    dependencies:
+    - name: common
+      repository: https://k8s-home-lab.github.io/helm-charts/
+      version: 4.5.5
+    - condition: redis.enabled
+      name: redis
+      repository: oci://ghcr.io/cloudpirates-io/helm-charts
+      version: 0.40.0
+    description: DNS proxy as ad-blocker for local network
+    digest: b685001d72be31207263f88fa36a6ba4cc7de254101119ddec2b36d21efd75bb
+    home: https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/blocky
+    icon: https://github.com/0xERR0R/blocky/raw/master/docs/blocky.svg?sanitize=true
+    keywords:
+    - blocky
+    - adblock
+    - dns
+    kubeVersion: '>=1.19.0-0'
+    maintainers:
+    - email: admin@aste.tools
+      name: k8s-home-lab
+    name: blocky
+    sources:
+    - https://github.com/0xERR0R/blocky
+    urls:
+    - https://github.com/k8s-home-lab/helm-charts/releases/download/blocky-11.4.1/blocky-11.4.1.tgz
+    version: 11.4.1
+  - annotations:
+      artifacthub.io/changes: |
         - kind: changed
           description: Upgraded `blocky` to version `v0.36.0`.
         - kind: changed
@@ -2163,6 +2200,39 @@ entries:
   - annotations:
       artifacthub.io/changes: |
         - kind: changed
+          description: Upgraded `mariadb` chart dependency to version `0.18.1`.
+    apiVersion: v2
+    appVersion: 6.84.0
+    created: "2026-12-16T22:07:38.871904603Z"
+    dependencies:
+    - name: common
+      repository: https://k8s-home-lab.github.io/helm-charts/
+      version: 4.5.5
+    - condition: mariadb.enabled
+      name: mariadb
+      repository: oci://ghcr.io/cloudpirates-io/helm-charts
+      version: 0.18.1
+    description: Ghost is a blogging and publishing software
+    digest: 7985264427eebd9b52057a92cc62cbdb86f1ecff75793eb5f998bfadb3eb6ac4
+    home: https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/ghost
+    icon: https://ghost.org/images/logos/logo-black-1.png
+    keywords:
+    - ghost
+    - blogging
+    kubeVersion: '>=1.19.0-0'
+    maintainers:
+    - email: admin@aste.tools
+      name: k8s-home-lab
+    name: ghost
+    sources:
+    - https://github.com/TryGhost/Ghost
+    - https://github.com/TryGhost/Ghost-CLI
+    urls:
+    - https://github.com/k8s-home-lab/helm-charts/releases/download/ghost-4.3.2/ghost-4.3.2.tgz
+    version: 4.3.2
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
           description: Applied minor update of image ghost to 6.78.0
         - kind: changed
           description: Upgraded `mariadb` chart dependency to version `0.17.0`.
@@ -3253,6 +3323,50 @@ entries:
     - https://github.com/Aste88/helm-charts/releases/download/gitea-1.0.2/gitea-1.0.2.tgz
     version: 1.0.2
   home-assistant:
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
+          description: Upgraded `mariadb` chart dependency to version `0.18.1`.
+        - kind: changed
+          description: Upgraded `postgres` chart dependency to version `0.24.1`.
+    apiVersion: v2
+    appVersion: 2026.12.2
+    created: "2026-12-16T22:07:39.171675804Z"
+    dependencies:
+    - name: common
+      repository: https://k8s-home-lab.github.io/helm-charts/
+      version: 4.5.5
+    - condition: postgresql.enabled
+      name: postgres
+      repository: oci://ghcr.io/cloudpirates-io/helm-charts
+      version: 0.24.1
+    - condition: mariadb.enabled
+      name: mariadb
+      repository: oci://ghcr.io/cloudpirates-io/helm-charts
+      version: 0.18.1
+    - condition: influxdb.enabled
+      name: influxdb2
+      repository: https://helm.influxdata.com/
+      version: 2.1.2
+    description: Home Assistant
+    digest: cfbc5a1a8286212d4bea0b9a0892baea524036a5e010494a43bf0591ce9da828
+    home: https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/home-assistant
+    icon: https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Home_Assistant_Logo.svg/519px-Home_Assistant_Logo.svg.png
+    keywords:
+    - home-assistant
+    - hass
+    - homeassistant
+    kubeVersion: '>=1.32.0'
+    maintainers:
+    - email: admin@aste.tools
+      name: k8s-home-lab
+    name: home-assistant
+    sources:
+    - https://github.com/home-assistant/home-assistant
+    - https://github.com/home-operations/containers
+    urls:
+    - https://github.com/k8s-home-lab/helm-charts/releases/download/home-assistant-16.6.3/home-assistant-16.6.3.tgz
+    version: 16.6.3
   - annotations:
       artifacthub.io/changes: |
         - kind: changed
@@ -9143,4 +9257,4 @@ entries:
     urls:
     - https://github.com/k8s-home-lab/helm-charts/releases/download/zurg-1.1.0/zurg-1.1.0.tgz
     version: 1.1.0
-generated: "2026-12-15T12:06:32.856130196Z"
+generated: "2026-12-16T22:07:39.171938423Z"
