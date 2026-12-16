@@ -63,7 +63,7 @@
       "commitMessagePrefix": "[{{{parentDir}}}]",
       "postUpgradeTasks": {
         "commands": [
-          "bash .github/scripts/bump-chart-version.sh '{{{parentDir}}}' '{{{updateType}}}' {{{depName}}} '{{{newVersion}}}'"
+          "bash .github/scripts/bump-chart-version.sh '{{{packageFileDir}}}' '{{{updateType}}}' {{{depName}}} '{{{newVersion}}}'"
         ]
       }
     },
@@ -79,7 +79,7 @@
       ],
       "postUpgradeTasks": {
         "commands": [
-          "bash .github/scripts/bump-chart-version.sh '{{{parentDir}}}' '{{{updateType}}}' {{{depName}}} '{{{newVersion}}}'"
+          "bash .github/scripts/bump-chart-version.sh '{{{packageFileDir}}}' '{{{updateType}}}' {{{depName}}} '{{{newVersion}}}'"
         ]
       }
     },
@@ -97,7 +97,7 @@
       ],
       "postUpgradeTasks": {
         "commands": [
-          "bash .github/scripts/bump-chart-version.sh '{{{parentDir}}}' '{{{updateType}}}' {{{depName}}} '{{{newVersion}}}'"
+          "bash .github/scripts/bump-chart-version.sh '{{{packageFileDir}}}' '{{{updateType}}}' {{{depName}}} '{{{newVersion}}}'"
         ]
       }
     },
@@ -112,7 +112,7 @@
       ],
       "postUpgradeTasks": {
         "commands": [
-          "bash .github/scripts/bump-chart-version.sh '{{{parentDir}}}' '{{{updateType}}}' {{{depName}}} '{{{newVersion}}}'"
+          "bash .github/scripts/bump-chart-version.sh '{{{packageFileDir}}}' '{{{updateType}}}' {{{depName}}} '{{{newVersion}}}'"
         ]
       }
     },
@@ -127,7 +127,7 @@
       "groupName": "common library update",
       "postUpgradeTasks": {
         "commands": [
-          "bash .github/scripts/bump-chart-version.sh '{{{parentDir}}}' '{{{updateType}}}' {{{depName}}} '{{{newVersion}}}'"
+          "bash .github/scripts/bump-chart-version.sh '{{{packageFileDir}}}' '{{{updateType}}}' {{{depName}}} '{{{newVersion}}}'"
         ]
       }
     },

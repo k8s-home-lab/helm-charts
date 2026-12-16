@@ -18,7 +18,6 @@ jobs:
   validate-changelog:
     name: Validate changelog
     runs-on: ubuntu-latest
-    if: ${{ inputs.isRenovatePR != 'true' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -41,59 +40,3 @@ jobs:
               ./.github/scripts/check-releasenotes.sh "charts/${chart_parts[0]}/${chart_parts[1]}"
               echo ""
           done
-
-  generate-changelog:
-    name: Generate changelog annotations
-    runs-on: ubuntu-latest
-    if: ${{ inputs.isRenovatePR == 'true' && github.event.pull_request.head.repo.full_name == github.repository }}
-    outputs:
-      commitHash: ${{ steps.save-commit-hash.outputs.commit_hash }}
-    steps:
-      - name: Generate Token
-        uses: actions/create-github-app-token@v3
-        id: generate-token
-        with:
-          client-id: ${{ secrets.APP_ID }}
-          private-key: ${{ secrets.PRIVATE_KEY }}
-
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          token: ${{ steps.generate-token.outputs.token }}
-          ref: ${{ github.head_ref }}
-          fetch-depth: 0
-
-      - name: Install Kubernetes tools
-        uses: yokawasa/action-setup-kube-tools@v0.13.4
-        with:
-          setup-tools: |
-            yq
-          yq: '4.53.2'
-
-      - name: Annotate Charts.yaml for Renovate PR's
-        env:
-          DEFAULT_BRANCH: "${{ github.event.repository.default_branch }}"
-        run: |
-          CHARTS=(${{ inputs.modifiedCharts }})
-          for i in "${CHARTS[@]}"
-          do
-              IFS='/' read -r -a chart_parts <<< "$i"
-                ./.github/scripts/renovate-releasenotes.sh "charts/${chart_parts[0]}/${chart_parts[1]}"
-              echo ""
-          done
-
-      - name: Create commit
-        id: create-commit
-        uses: stefanzweifel/git-auto-commit-action@v7
-        with:
-          file_pattern: charts/**/*
-          commit_message: "chore: Auto-update chart metadata [skip ci]"
-          commit_user_name: ${{ github.actor }}
-          commit_user_email: ${{ github.actor }}@users.noreply.github.com
-
-      - name: Save commit hash
-        id: save-commit-hash
-        run: |
-          if [ "${{ steps.create-commit.outputs.changes_detected }}" == "true" ]; then
-            echo "commit_hash=${{ steps.create-commit.outputs.commit_hash }}" >> "$GITHUB_OUTPUT"
-          fi
