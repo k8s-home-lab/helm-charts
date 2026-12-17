@@ -1,0 +1,89 @@
+# beets-web-manager
+
+![Version: 0.0.1](https://img.shields.io/badge/Version-0.0.1-informational?style=flat-square) ![AppVersion: 0.16.2](https://img.shields.io/badge/AppVersion-0.16.2-informational?style=flat-square)
+
+Beets Web Manager is a self-hosted web application for managing a Beets music library
+
+**This chart is not maintained by the upstream project and any issues with the chart should be raised [here](https://github.com/k8s-home-lab/helm-charts/issues/new/choose)**
+
+## Source Code
+
+* <https://github.com/Iranman/beets-web-manager>
+
+## Requirements
+
+Kubernetes: `>=1.32.0`
+
+## Dependencies
+
+| Repository | Name | Version |
+|------------|------|---------|
+| https://k8s-home-lab.github.io/helm-charts/ | common | 4.5.5 |
+
+## TL;DR
+
+```console
+helm repo add k8s-home-lab https://k8s-home-lab.github.io/helm-charts/
+helm repo update
+helm install beets-web-manager k8s-home-lab/beets-web-manager
+```
+
+## Installing the Chart
+
+To install the chart with the release name `beets-web-manager`
+
+```console
+helm install beets-web-manager k8s-home-lab/beets-web-manager
+```
+
+## Uninstalling the Chart
+
+To uninstall the `beets-web-manager` deployment
+
+```console
+helm uninstall beets-web-manager
+```
+
+The command removes all the Kubernetes components associated with the chart **including persistent volumes** and deletes the release.
+
+## Configuration
+
+Read through the [values.yaml](./values.yaml) file. It has several commented out suggested values.
+Other values may be used from the [values.yaml](https://github.com/k8s-home-lab/helm-charts/blob/master/charts/stable/common/values.yaml) from the [common library](https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/common).
+
+Specify each parameter using the `--set key=value[,key=value]` argument to `helm install`.
+
+```console
+helm install beets-web-manager \
+  --set env.TZ="America/New York" \
+    k8s-home-lab/beets-web-manager
+```
+
+Alternatively, a YAML file that specifies the values for the above parameters can be provided while installing the chart.
+
+```console
+helm install beets-web-manager k8s-home-lab/beets-web-manager -f values.yaml
+```
+
+## Custom configuration
+
+N/A
+
+## Values
+
+**Important**: When deploying an application Helm chart you can add more values from our common library chart [here](https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/common)
+
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
+| env | object | See below | environment variables. See more environment variables in the [beets-web-manager documentation](https://github.com/linuxserver/docker-beets-web-manager#parameters). |
+| env.TZ | string | `"UTC"` | Set the container timezone |
+| image.pullPolicy | string | `"IfNotPresent"` | image pull policy |
+| image.repository | string | `"ghcr.io/iranman/beets-web-manager"` | image repository |
+| image.tag | string | `nil` | image tag |
+| ingress.main | object | See values.yaml | Enable and configure ingress settings for the chart under this key. |
+| persistence | object | See values.yaml | Configure persistence settings for the chart under this key. |
+| service | object | See values.yaml | Configures service settings for the chart. |
+
+## Changelog
+
+### Version 0.0.1
