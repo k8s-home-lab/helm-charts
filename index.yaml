@@ -557,6 +557,36 @@ entries:
     urls:
     - https://github.com/k8s-home-lab/helm-charts/releases/download/beets-2.0.0/beets-2.0.0.tgz
     version: 2.0.0
+  beets-web-manager:
+  - annotations:
+      artifacthub.io/changes: |-
+        - kind: added
+          description: Added Beets Web Manager chart
+    apiVersion: v2
+    appVersion: 0.16.2
+    created: "2026-12-17T01:19:32.008086775Z"
+    dependencies:
+    - name: common
+      repository: https://k8s-home-lab.github.io/helm-charts/
+      version: 4.5.5
+    description: Beets Web Manager is a self-hosted web application for managing a
+      Beets music library
+    digest: e3fcc9752a679568e50c1d1d6101b50903f274cc3e26a1ae29df0220ad2b35cf
+    home: https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/beets-web-manager
+    icon: https://beets.readthedocs.io/en/stable/_static/beets_logo_nobg.png
+    keywords:
+    - beets-web-manager
+    - music
+    kubeVersion: '>=1.32.0'
+    maintainers:
+    - email: admin@aste.tools
+      name: k8s-home-lab
+    name: beets-web-manager
+    sources:
+    - https://github.com/Iranman/beets-web-manager
+    urls:
+    - https://github.com/k8s-home-lab/helm-charts/releases/download/beets-web-manager-0.0.1/beets-web-manager-0.0.1.tgz
+    version: 0.0.1
   bindery:
   - annotations:
       artifacthub.io/changes: |-
@@ -9287,4 +9317,4 @@ entries:
     urls:
     - https://github.com/k8s-home-lab/helm-charts/releases/download/zurg-1.1.0/zurg-1.1.0.tgz
     version: 1.1.0
-generated: "2026-12-17T01:18:06.245353273Z"
+generated: "2026-12-17T01:19:32.212578433Z"
