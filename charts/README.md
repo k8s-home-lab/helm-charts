@@ -42,3 +42,4 @@
 ### Incubator charts:
 | Chart | Description |
 | ----- | ----------- |
+| [bindery](incubator/bindery) | Smart PVR for newsgroup and bittorrent users |
