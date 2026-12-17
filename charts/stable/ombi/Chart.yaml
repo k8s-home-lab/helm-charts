@@ -1,9 +1,9 @@
 apiVersion: v2
 # renovate: image=ghcr.io/linuxserver/ombi
-appVersion: 4.53.5
+appVersion: 4.53.10
 description: Want a Movie or TV Show on Plex or Emby? Use Ombi!
 name: ombi
-version: 12.2.1
+version: 12.2.2
 kubeVersion: ">=1.32.0"
 keywords:
   - ombi
