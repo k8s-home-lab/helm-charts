@@ -557,6 +557,36 @@ entries:
     urls:
     - https://github.com/k8s-home-lab/helm-charts/releases/download/beets-2.0.0/beets-2.0.0.tgz
     version: 2.0.0
+  bindery:
+  - annotations:
+      artifacthub.io/changes: |-
+        - kind: added
+          description: Initial chart implementation
+    apiVersion: v2
+    appVersion: sha-3c4fbf7
+    created: "2026-12-17T01:18:06.244897146Z"
+    dependencies:
+    - name: common
+      repository: https://k8s-home-lab.github.io/helm-charts/
+      version: 4.5.5
+    description: Smart PVR for newsgroup and bittorrent users
+    digest: 7b3ad0cc2bf67c4fc5ab77794d7b0415c4bfa1d2f8c04e0471c8d5e9dcc599e6
+    home: https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/bindery
+    icon: https://raw.githubusercontent.com/vavallee/bindery/main/.github/assets/logo.png
+    keywords:
+    - bindery
+    - torrent
+    - usenet
+    kubeVersion: '>=1.32.0'
+    maintainers:
+    - email: admin@aste.tools
+      name: k8s-home-lab
+    name: bindery
+    sources:
+    - https://github.com/vavallee/bindery
+    urls:
+    - https://github.com/k8s-home-lab/helm-charts/releases/download/bindery-0.0.1/bindery-0.0.1.tgz
+    version: 0.0.1
   bitmagnet:
   - annotations:
       artifacthub.io/changes: |
@@ -9257,4 +9287,4 @@ entries:
     urls:
     - https://github.com/k8s-home-lab/helm-charts/releases/download/zurg-1.1.0/zurg-1.1.0.tgz
     version: 1.1.0
-generated: "2026-12-16T22:07:39.171938423Z"
+generated: "2026-12-17T01:18:06.245353273Z"
