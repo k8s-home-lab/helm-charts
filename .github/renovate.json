@@ -46,13 +46,6 @@
   ],
   "packageRules": [
     {
-      "matchFileNames": [
-        "charts/stable/**/Chart.yaml",
-        "charts/incubator/**/Chart.yaml"
-      ],
-      "groupName": "{{{parentDir}}}"
-    },
-    {
       "matchManagers": [
         "custom.regex"
       ],
@@ -150,6 +143,20 @@
         "minor",
         "patch"
       ]
+    },
+    {
+      "description": "Group Chart.yaml, values.yaml, and appVersion updates by chart name",
+      "matchManagers": [
+        "helmv3",
+        "helm-values",
+        "custom.regex"
+      ],
+      "matchFileNames": [
+        "charts/stable/*/**",
+        "charts/incubator/*/**"
+      ],
+      "groupName": "helm chart {{parentDir}}",
+      "groupSlug": "helm-chart-{{parentDir}}"
     }
   ]
 }
