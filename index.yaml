@@ -1695,6 +1695,39 @@ entries:
       artifacthub.io/changes: |-
         - kind: changed
           description: Applied minor update of image jesec/flood to 4.16.4
+          - kind: changed
+            description: Upgraded `jesec/flood` chart dependency to version `7.4.0`.
+    apiVersion: v2
+    appVersion: 4.18.1
+    created: "2026-12-17T01:34:37.722759217Z"
+    dependencies:
+    - name: common
+      repository: https://k8s-home-lab.github.io/helm-charts/
+      version: 4.5.5
+    description: Flood is a monitoring service for various torrent clients
+    digest: 0b1fc845d50d720cf462af8fe317b19f79d0f6afc8da4533f8c218e4d5fbabcf
+    home: https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/flood
+    icon: https://raw.githubusercontent.com/jesec/flood/master/flood.svg
+    keywords:
+    - flood
+    - rtorrent
+    - qbittorrent
+    - transmission
+    kubeVersion: '>=1.32.0'
+    maintainers:
+    - email: admin@aste.tools
+      name: k8s-home-lab
+    name: flood
+    sources:
+    - https://github.com/jesec/flood
+    - https://hub.docker.com/r/jesec/flood
+    urls:
+    - https://github.com/k8s-home-lab/helm-charts/releases/download/flood-7.4.1/flood-7.4.1.tgz
+    version: 7.4.1
+  - annotations:
+      artifacthub.io/changes: |-
+        - kind: changed
+          description: Applied minor update of image jesec/flood to 4.16.4
     apiVersion: v2
     appVersion: 4.16.4
     created: "2026-11-20T22:05:48.614520864Z"
@@ -9317,4 +9350,4 @@ entries:
     urls:
     - https://github.com/k8s-home-lab/helm-charts/releases/download/zurg-1.1.0/zurg-1.1.0.tgz
     version: 1.1.0
-generated: "2026-12-17T01:19:32.212578433Z"
+generated: "2026-12-17T01:34:37.723111587Z"
