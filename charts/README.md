@@ -42,4 +42,5 @@
 ### Incubator charts:
 | Chart | Description |
 | ----- | ----------- |
+| [beets-web-manager](incubator/beets-web-manager) | Beets Web Manager is a self-hosted web application for managing a Beets music library |
 | [bindery](incubator/bindery) | Smart PVR for newsgroup and bittorrent users |
