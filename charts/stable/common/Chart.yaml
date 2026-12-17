@@ -2,7 +2,7 @@ apiVersion: v2
 name: common
 description: Function library for k8s-home-lab charts
 type: library
-version: 4.5.5
+version: 4.5.6
 kubeVersion: ">=1.32.0"
 keywords:
   - k8s-at-home
@@ -22,3 +22,5 @@ annotations:
       description: Applied minor update of image ghcr.io/coder/code-server to 4.111.0
     - kind: changed
       description: Applied minor update of image docker.io/qmcgaw/gluetun to v3.41.1
+      - kind: changed
+        description: Upgraded `ghcr.io/coder/code-server` chart dependency to version `4.5.5`.
