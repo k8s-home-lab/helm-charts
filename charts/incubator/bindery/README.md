@@ -1,6 +1,6 @@
 # bindery
 
-![Version: 0.0.1](https://img.shields.io/badge/Version-0.0.1-informational?style=flat-square) ![AppVersion: sha-3c4fbf7](https://img.shields.io/badge/AppVersion-sha--3c4fbf7-informational?style=flat-square)
+![Version: 0.0.2](https://img.shields.io/badge/Version-0.0.2-informational?style=flat-square) ![AppVersion: sha-3c4fbf7](https://img.shields.io/badge/AppVersion-sha--3c4fbf7-informational?style=flat-square)
 
 Smart PVR for newsgroup and bittorrent users
 
@@ -96,10 +96,10 @@ N/A
 
 ## Changelog
 
-### Version 0.0.1
+### Version 0.0.2
 #### Added
 
-* Initial chart implementation
+N/A
 
 #### Changed
 
@@ -115,7 +115,7 @@ N/A
 
 #### Fixed
 
-N/A
+* Fixed incorrect port setting from serviuce element by kubernetes
 
 #### Security
 
