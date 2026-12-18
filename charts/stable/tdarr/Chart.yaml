@@ -1,9 +1,9 @@
 apiVersion: v2
 # renovate: image=ghcr.io/haveagitgat/tdarr
-appVersion: 3.08.00
+appVersion: 3.14.00
 description: Tdarr is a self hosted web-app for automating media library transcode/remux management and making sure your files are exactly how you need them to be in terms of codecs/streams/containers etc.
 name: tdarr
-version: 6.0.0
+version: 6.0.1
 keywords:
   - transcoding
   - remux
@@ -25,3 +25,5 @@ annotations:
   artifacthub.io/changes: |-
     - kind: changed
       description: Applied major update of image ghcr.io/haveagitgat/tdarr to 3.08.00
+      - kind: changed
+        description: Upgraded `ghcr.io/haveagitgat/tdarr` chart dependency to version `6.0.0`.
