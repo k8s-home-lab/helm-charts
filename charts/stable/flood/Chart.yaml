@@ -1,9 +1,9 @@
 apiVersion: v2
 # renovate: image=jesec/flood
-appVersion: 4.18.1
+appVersion: 4.19.0
 description: Flood is a monitoring service for various torrent clients
 name: flood
-version: 7.4.1
+version: 7.4.2
 kubeVersion: ">=1.32.0"
 keywords:
   - flood
@@ -28,3 +28,5 @@ annotations:
       description: Applied minor update of image jesec/flood to 4.16.4
       - kind: changed
         description: Upgraded `jesec/flood` chart dependency to version `7.4.0`.
+      - kind: changed
+        description: Upgraded `jesec/flood` chart dependency to version `7.4.1`.
