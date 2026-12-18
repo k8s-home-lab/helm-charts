@@ -3,7 +3,7 @@ apiVersion: v2
 appVersion: sha-3c4fbf7
 description: Smart PVR for newsgroup and bittorrent users
 name: bindery
-version: 0.0.1
+version: 0.0.2
 kubeVersion: ">=1.32.0"
 keywords:
   - bindery
@@ -22,5 +22,5 @@ dependencies:
     version: 4.5.5
 annotations:
   artifacthub.io/changes: |-
-    - kind: added
-      description: Initial chart implementation
+    - kind: fixed
+      description: Fixed incorrect port setting from serviuce element by kubernetes

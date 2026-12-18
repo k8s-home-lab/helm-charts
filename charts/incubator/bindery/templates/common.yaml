@@ -3,6 +3,8 @@
 
 {{/* Append the hardcoded settings */}}
 {{- define "bindery.harcodedValues" -}}
+env:
+  BINDERY_PORT: {{ .Values.service.main.ports.http.port }}
 {{ if .Values.metrics.enabled }}
 service:
   metrics:
