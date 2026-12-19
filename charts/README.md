@@ -44,3 +44,4 @@
 | ----- | ----------- |
 | [beets-web-manager](incubator/beets-web-manager) | Beets Web Manager is a self-hosted web application for managing a Beets music library |
 | [bindery](incubator/bindery) | Smart PVR for newsgroup and bittorrent users |
+| [calibre-web-automated](incubator/calibre-web-automated) | calibre-web-automated is a new web app providing a clean interface for browsing, reading and downloading eBooks using an existing Calibre database. |
