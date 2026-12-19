@@ -590,6 +590,35 @@ entries:
   bindery:
   - annotations:
       artifacthub.io/changes: |-
+        - kind: fixed
+          description: Fixed incorrect port setting from serviuce element by kubernetes
+    apiVersion: v2
+    appVersion: sha-3c4fbf7
+    created: "2026-12-19T05:40:45.572881212Z"
+    dependencies:
+    - name: common
+      repository: https://k8s-home-lab.github.io/helm-charts/
+      version: 4.5.5
+    description: Smart PVR for newsgroup and bittorrent users
+    digest: 8c3332956938fd6e9d42d60021f3c2faef36db569eabdefb4fced937ada51326
+    home: https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/bindery
+    icon: https://raw.githubusercontent.com/vavallee/bindery/main/.github/assets/logo.png
+    keywords:
+    - bindery
+    - torrent
+    - usenet
+    kubeVersion: '>=1.32.0'
+    maintainers:
+    - email: admin@aste.tools
+      name: k8s-home-lab
+    name: bindery
+    sources:
+    - https://github.com/vavallee/bindery
+    urls:
+    - https://github.com/k8s-home-lab/helm-charts/releases/download/bindery-0.0.2/bindery-0.0.2.tgz
+    version: 0.0.2
+  - annotations:
+      artifacthub.io/changes: |-
         - kind: added
           description: Initial chart implementation
     apiVersion: v2
@@ -9350,4 +9379,4 @@ entries:
     urls:
     - https://github.com/k8s-home-lab/helm-charts/releases/download/zurg-1.1.0/zurg-1.1.0.tgz
     version: 1.1.0
-generated: "2026-12-17T01:34:37.723111587Z"
+generated: "2026-12-19T05:40:45.573242527Z"
