@@ -1307,6 +1307,39 @@ entries:
     urls:
     - https://github.com/Aste88/helm-charts/releases/download/calibre-web-9.0.0/calibre-web-9.0.0.tgz
     version: 9.0.0
+  calibre-web-automated:
+  - annotations:
+      artifacthub.io/changes: |-
+        - kind: added
+          description: Added initial chart implementation
+    apiVersion: v2
+    appVersion: v4.0.8
+    created: "2026-12-19T05:44:18.451973388Z"
+    dependencies:
+    - name: common
+      repository: https://k8s-home-lab.github.io/helm-charts/
+      version: 4.5.5
+    description: calibre-web-automated is a new web app providing a clean interface
+      for browsing, reading and downloading eBooks using an existing Calibre database.
+    digest: ef0bfde0d1586870e777001307e76662ff3b4b2dbb2404978c3ed660b26b14c2
+    home: https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/calibre-web-automated
+    icon: https://github.com/crocodilestick/Calibre-Web-Automated/blob/main/cps/static/icon.png?raw=true
+    keywords:
+    - calibre-web-automated
+    - books
+    - usenet
+    - torrent
+    kubeVersion: '>=1.32.0'
+    maintainers:
+    - email: admin@aste.tools
+      name: k8s-home-lab
+    name: calibre-web-automated
+    sources:
+    - https://github.com/crocodilestick/Calibre-Web-Automated
+    - https://github.com/home-operations/containers
+    urls:
+    - https://github.com/k8s-home-lab/helm-charts/releases/download/calibre-web-automated-0.0.1/calibre-web-automated-0.0.1.tgz
+    version: 0.0.1
   common:
   - annotations:
       artifacthub.io/changes: |
@@ -9379,4 +9412,4 @@ entries:
     urls:
     - https://github.com/k8s-home-lab/helm-charts/releases/download/zurg-1.1.0/zurg-1.1.0.tgz
     version: 1.1.0
-generated: "2026-12-19T05:40:45.573242527Z"
+generated: "2026-12-19T05:44:18.452211267Z"
