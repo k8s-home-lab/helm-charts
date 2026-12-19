@@ -1,0 +1,28 @@
+apiVersion: v2
+# renovate: image=crocodilestick/calibre-web-automated
+appVersion: v4.0.8
+description: calibre-web-automated is a new web app providing a clean interface for browsing, reading and downloading eBooks using an existing Calibre database.
+name: calibre-web-automated
+version: 0.0.1
+kubeVersion: ">=1.32.0"
+keywords:
+  - calibre-web-automated
+  - books
+  - usenet
+  - torrent
+home: https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/calibre-web-automated
+icon: https://github.com/crocodilestick/Calibre-Web-Automated/blob/main/cps/static/icon.png?raw=true
+sources:
+  - https://github.com/crocodilestick/Calibre-Web-Automated
+  - https://github.com/home-operations/containers
+maintainers:
+  - name: k8s-home-lab
+    email: admin@aste.tools
+dependencies:
+  - name: common
+    repository: https://k8s-home-lab.github.io/helm-charts/
+    version: 4.5.5
+annotations:
+  artifacthub.io/changes: |-
+    - kind: added
+      description: Added initial chart implementation
