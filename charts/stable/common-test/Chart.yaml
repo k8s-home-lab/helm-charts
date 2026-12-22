@@ -1,7 +1,7 @@
 apiVersion: v2
 name: common-test
 description: Helper chart to test different use cases of the common library
-version: 0.1.0
+version: 0.1.1
 kubeVersion: ">=1.32.0"
 keywords:
 - common
@@ -13,3 +13,7 @@ dependencies:
 - name: common
   repository: file://../common
   version: "*"
+annotations:
+  artifacthub.io/changes: |
+    - kind: changed
+      add HTTPRoute test

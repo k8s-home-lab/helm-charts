@@ -16,13 +16,15 @@ runs:
   using: "composite"
   steps:
     - name: Collect changed files
-      uses: dorny/paths-filter@v3
+      uses: dorny/paths-filter@v4
       id: filter
       with:
         list-files: shell
+        predicate-quantifier: some-with-excludes
         filters: |
           addedOrModified:
             - added|modified: 'charts/*/**'
+            - '!charts/stable/common-test/**'
 
     - name: Collect changed charts
       if: |
@@ -43,4 +45,3 @@ runs:
         CHARTS=( `printf "%s\n" "${CHARTS[@]}" | sort -u` )
         # Set output to changed charts
         printf "addedOrModified=%s\n" "${CHARTS[*]}" >> "$GITHUB_OUTPUT"
-
