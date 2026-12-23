@@ -1,9 +1,9 @@
 apiVersion: v2
 # renovate: image=vaultwarden/server
-appVersion: 1.37.5
+appVersion: 1.38.0
 description: Vaultwarden is a Bitwarden compatable server in Rust
 name: vaultwarden
-version: 6.5.0
+version: 6.5.1
 kubeVersion: ">=1.32.0"
 keywords:
   - Vaultwarden
@@ -20,11 +20,11 @@ dependencies:
     repository: https://k8s-home-lab.github.io/helm-charts/
     version: 4.5.5
   - name: mariadb
-    version: 0.17.0
+    version: 0.18.1
     repository: oci://ghcr.io/cloudpirates-io/helm-charts
     condition: mariadb.enabled
   - name: postgres
-    version: 0.22.1
+    version: 0.24.2
     repository: oci://ghcr.io/cloudpirates-io/helm-charts
     condition: postgresql.enabled
 annotations:
@@ -35,3 +35,9 @@ annotations:
       description: Upgraded `mariadb` chart dependency to version `0.17.0`.
     - kind: changed
       description: Upgraded `postgres` chart dependency to version `0.22.1`.
+      - kind: changed
+        description: Upgraded `mariadb` chart dependency to version `6.5.0`.
+      - kind: changed
+        description: Upgraded `postgres` chart dependency to version `6.5.1`.
+      - kind: changed
+        description: Upgraded `vaultwarden/server` chart dependency to version `6.5.1`.
