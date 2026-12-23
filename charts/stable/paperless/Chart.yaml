@@ -3,7 +3,7 @@ apiVersion: v2
 appVersion: 2.20.15
 description: Paperless - Index and archive all of your scanned paper documents
 name: paperless
-version: 11.2.0
+version: 11.2.1
 kubeVersion: ">=1.32.0"
 keywords:
   - paperless
@@ -19,11 +19,11 @@ dependencies:
     repository: https://k8s-home-lab.github.io/helm-charts/
     version: 4.5.5
   - name: postgres
-    version: 0.22.1
+    version: 0.24.2
     repository: oci://ghcr.io/cloudpirates-io/helm-charts
     condition: postgresql.enabled
   - name: redis
-    version: 0.40.0
+    version: 0.42.11
     repository: oci://ghcr.io/cloudpirates-io/helm-charts
     condition: redis.enabled
 annotations:
@@ -34,3 +34,7 @@ annotations:
       description: Upgraded `postgres` chart dependency to version `0.22.1`.
     - kind: changed
       description: Upgraded `redis` chart dependency to version `0.40.0`.
+      - kind: changed
+        description: Upgraded `postgres` chart dependency to version `11.2.0`.
+      - kind: changed
+        description: Upgraded `redis` chart dependency to version `11.2.1`.
