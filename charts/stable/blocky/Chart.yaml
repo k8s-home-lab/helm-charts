@@ -1,9 +1,9 @@
 apiVersion: v2
 # renovate: image=ghcr.io/0xerr0r/blocky
-appVersion: v0.36.0
+appVersion: v0.39.0
 description: DNS proxy as ad-blocker for local network
 name: blocky
-version: 11.4.1
+version: 11.4.2
 kubeVersion: ">=1.19.0-0"
 keywords:
   - blocky
@@ -22,7 +22,7 @@ dependencies:
     version: 4.5.5
   - name: redis
     repository: oci://ghcr.io/cloudpirates-io/helm-charts
-    version: 0.40.0
+    version: 0.42.11
     condition: redis.enabled
 annotations:
   artifacthub.io/changes: |
@@ -32,3 +32,7 @@ annotations:
       description: Added a `phishing` deny list group (NetAPI compromised domains) to the default client group.
     - kind: changed
       description: Renamed the deprecated `blackLists` / `whiteLists` config keys to `denylists` / `allowlists`.
+      - kind: changed
+        description: Upgraded `ghcr.io/0xerr0r/blocky` chart dependency to version `11.4.1`.
+      - kind: changed
+        description: Upgraded `redis` chart dependency to version `11.4.2`.
