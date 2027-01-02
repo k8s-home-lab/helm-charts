@@ -1,9 +1,9 @@
 apiVersion: v2
 # renovate: image=ghcr.io/paperless-ngx/paperless-ngx
-appVersion: 2.20.15
+appVersion: 3.6.3
 description: Paperless - Index and archive all of your scanned paper documents
 name: paperless
-version: 11.2.0
+version: 11.3.0
 kubeVersion: ">=1.32.0"
 keywords:
   - paperless
@@ -34,3 +34,5 @@ annotations:
       description: Upgraded `postgres` chart dependency to version `0.22.1`.
     - kind: changed
       description: Upgraded `redis` chart dependency to version `0.40.0`.
+      - kind: changed
+        description: Upgraded `ghcr.io/paperless-ngx/paperless-ngx` chart dependency to version `11.2.0`.
