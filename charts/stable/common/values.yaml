@@ -385,6 +385,10 @@ persistence:
     # If undefined (the default) or set to null, no storageClassName spec is set, choosing the default provisioner.
     storageClass:  # "-"
 
+    # -- Volume Attributes Class for the config volume.
+    # Used to specify additional attributes for volume provisioning.
+    volumeAttributesClass:  # ""
+
     # -- If you want to reuse an existing claim, the name of the existing PVC can be passed here.
     existingClaim:  # your-claim
 
