@@ -2627,6 +2627,48 @@ entries:
       artifacthub.io/changes: |
         - kind: changed
           description: Applied minor update of image codercom/code-server to 4.146.0
+          - kind: changed
+            description: Upgraded `gitea/gitea` chart dependency to version `3.1.0`.
+    apiVersion: v2
+    appVersion: 29.0.0
+    created: "2027-01-02T17:19:59.526652483Z"
+    dependencies:
+    - name: common
+      repository: https://k8s-home-lab.github.io/helm-charts/
+      version: 4.5.5
+    - condition: postgresql.enabled
+      name: postgres
+      repository: oci://ghcr.io/cloudpirates-io/helm-charts
+      version: 0.22.1
+    - condition: mariadb.enabled
+      name: mariadb
+      repository: oci://ghcr.io/cloudpirates-io/helm-charts
+      version: 0.17.0
+    - condition: redis.enabled
+      name: redis
+      repository: oci://ghcr.io/cloudpirates-io/helm-charts
+      version: 0.40.0
+    description: Gitea self-hosted github-styled git repository manager
+    digest: cbc635961c424fe05de611f5e90c6ff514fe4b33608c40293eec745bc631cecb
+    home: https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/gitea
+    icon: https://docs.gitea.io/images/gitea.png
+    keywords:
+    - gitea
+    kubeVersion: '>=1.32.0'
+    maintainers:
+    - email: admin@aste.tools
+      name: k8s-home-lab
+    name: gitea
+    sources:
+    - https://github.com/go-gitea/gitea
+    - https://github.com/k8s-home-lab/helm-charts/tree/master/charts/stable/gitea
+    urls:
+    - https://github.com/k8s-home-lab/helm-charts/releases/download/gitea-3.2.0/gitea-3.2.0.tgz
+    version: 3.2.0
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
+          description: Applied minor update of image codercom/code-server to 4.146.0
     apiVersion: v2
     appVersion: 28.4.0
     created: "2026-11-20T22:14:53.334621042Z"
@@ -9412,4 +9454,4 @@ entries:
     urls:
     - https://github.com/k8s-home-lab/helm-charts/releases/download/zurg-1.1.0/zurg-1.1.0.tgz
     version: 1.1.0
-generated: "2026-12-19T05:44:18.452211267Z"
+generated: "2027-01-02T17:19:59.527113581Z"
